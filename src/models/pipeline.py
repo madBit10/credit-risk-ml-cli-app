@@ -1,4 +1,5 @@
-from sklearn.pipeline import Pipeline
+from imblearn.pipeline import Pipeline
+from imblearn.over_sampling import SMOTE
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
@@ -13,6 +14,7 @@ def build_and_train_pipeline(X_train, y_train, params: dict):
     
     pipeline = Pipeline([
         ("scaler", StandardScaler()),
+        ("smote", SMOTE(random_state=42)),
         ("model", RandomForestClassifier(
             n_estimators=params["n_estimators"],
             max_depth=params["max_depth"],
