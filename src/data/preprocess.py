@@ -1,7 +1,8 @@
 # Data processing layer
 
 import pandas as pd
-from sklearn.preprocessing import LabelEncoder
+# from sklearn.preprocessing import LabelEncoder
+from src.config.constants import LOAN_GRADE_MAP
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -52,8 +53,9 @@ def preprocess(df: pd.DataFrame, target_column: str):
 
     # using label encoder on the loan grade column as it has the data that follows a specific order
 
-    le = LabelEncoder() 
-    df["loan_grade"] = le.fit_transform(df["loan_grade"])
+    # le = LabelEncoder() 
+    # df["loan_grade"] = le.fit_transform(df["loan_grade"])
+    df["loan_grade"] = df["loan_grade"].map(LOAN_GRADE_MAP)
 
     logger.info("loan_grade label encoded")
 

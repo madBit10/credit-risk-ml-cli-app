@@ -3,6 +3,7 @@ import pickle
 import json
 import pandas as pd
 from src.utils.logger import get_logger
+from src.config.constants import LOAN_GRADE_MAP
 
 logger = get_logger(__name__)
 
@@ -71,7 +72,7 @@ def preprocess_input(df: pd.DataFrame, feature_columns: list) -> pd.DataFrame:
     Applies same preprocessing as traning but uses the saved scaler
     """
 
-    from sklearn.preprocessing import LabelEncoder
+    # from sklearn.preprocessing import LabelEncoder
 
     # convert Y/N to 1/0
 
@@ -79,8 +80,9 @@ def preprocess_input(df: pd.DataFrame, feature_columns: list) -> pd.DataFrame:
 
     # using label encoder on the loan grade column as it has the data that follows a specific order
 
-    le = LabelEncoder() 
-    df["loan_grade"] = le.fit_transform(df["loan_grade"])
+    # le = LabelEncoder() 
+    # df["loan_grade"] = le.fit_transform(df["loan_grade"])
+    df["loan_grade"] = df["loan_grade"].map(LOAN_GRADE_MAP)
     logger.info("loan_grade label encoded")
 
     # let's change the home_ownership and loan_intent columns through one hot encoding
